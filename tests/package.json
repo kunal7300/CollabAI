@@ -1,0 +1,16 @@
+{
+  "name": "@collabai/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@collabai/shared": "0.1.0",
+    "supertest": "^7.1.0"
+  },
+  "devDependencies": {
+    "@types/supertest": "^6.0.3"
+  }
+}
