@@ -1,0 +1,36 @@
+{
+  "name": "@collabai/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --env-file-if-exists=.env src/db/migrate.ts",
+    "storage:migrate-local": "tsx --env-file-if-exists=.env src/storage/migrate-local.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.950.0",
+    "@aws-sdk/s3-presigned-post": "^3.950.0",
+    "@clerk/backend": "3.34.0",
+    "@collabai/ai-engine": "0.1.0",
+    "@collabai/shared": "0.1.0",
+    "cors": "^2.8.5",
+    "drizzle-orm": "0.45.4",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "pdfjs-dist": "6.2.108",
+    "pg": "8.16.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.0",
+    "@types/express": "^5.0.0",
+    "@types/pg": "8.15.0",
+    "drizzle-kit": "0.31.11",
+    "tsx": "^4.20.0"
+  }
+}

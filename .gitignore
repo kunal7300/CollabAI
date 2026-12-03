@@ -1,20 +1,14 @@
-# Dependencies and build output
 node_modules/
 .next/
 dist/
-coverage/
-playwright-report/
-test-results/
 *.tsbuildinfo
-
-# Local environment and logs
-.env
-.env.*
+.env*
 !.env.example
 *.log
-
-# Local editor and OS files
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
+coverage/
+/backend/storage/
+/storage/
+test-results/
+playwright-report/
+.local/
+frontend/public/editor/fonts/

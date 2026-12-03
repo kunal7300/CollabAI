@@ -1,0 +1,64 @@
+@import "tailwindcss";
+:root {
+  color-scheme: light;
+  --ink: #080e23;
+  --muted: #475569;
+  --blue: #155dfc;
+  --purple: #7c3aed;
+  --line: #dce3ed;
+  --soft: #f7f9fc;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+button,
+a {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.message {
+  max-width: 34rem;
+  margin: 14vh auto;
+  padding: 2rem;
+}
+.message h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+.message p {
+  margin: 1rem 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

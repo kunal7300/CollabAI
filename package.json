@@ -1,0 +1,41 @@
+{
+  "name": "collabai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "ai-engine",
+    "backend",
+    "frontend",
+    "tests"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "predev": "npm run build:packages",
+    "dev": "concurrently -k -n shared,ai,api,web \"npm run watch -w @collabai/shared\" \"npm run watch -w @collabai/ai-engine\" \"npm run dev -w @collabai/backend\" \"npm run dev -w @collabai/frontend\"",
+    "build:packages": "npm run build -w @collabai/shared && npm run build -w @collabai/ai-engine",
+    "build": "npm run build:packages && npm run build -w @collabai/backend && npm run build -w @collabai/frontend",
+    "typecheck": "npm run build:packages && npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write \"{frontend,backend,shared,ai-engine,tests}/**/*.{ts,tsx,mjs,css}\" --ignore-path .gitignore",
+    "test": "npm run build:packages && vitest run",
+    "check": "npm run lint && npm run typecheck && vitest run && npm run build",
+    "test:e2e": "playwright test",
+    "test:smoke": "node tests/smoke.mjs",
+    "db:local": "node infrastructure/scripts/local-database.mjs",
+    "dev:local": "concurrently -k -n db,app \"npm run db:local\" \"npm run dev\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.0"
+  },
+  "type": "module"
+}

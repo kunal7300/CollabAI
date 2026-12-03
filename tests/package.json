@@ -1,0 +1,19 @@
+{
+  "name": "@collabai/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@collabai/shared": "0.1.0",
+    "supertest": "^7.1.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.15",
+    "@electric-sql/pglite-socket": "0.0.20",
+    "@playwright/test": "^1.56.0",
+    "@types/supertest": "^6.0.3"
+  }
+}

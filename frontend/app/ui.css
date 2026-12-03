@@ -1,0 +1,126 @@
+.ui-button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  padding: 7px 12px;
+  font-weight: 600;
+}
+.ui-button:hover {
+  background: #f4f7fc;
+}
+.ui-button.primary {
+  background: var(--blue);
+  color: white;
+}
+.ui-button.danger {
+  background: #be2346;
+  color: white;
+}
+.ui-card,
+.ui-empty,
+.ui-dialog,
+.ui-pop {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.ui-dialog[open],
+.ui-pop:popover-open {
+  margin: auto;
+  position: fixed;
+  max-width: min(420px, 92vw);
+  width: 100%;
+  box-shadow: 0 18px 80px #08132b29;
+}
+.ui-dialog::backdrop {
+  background: #0c173852;
+}
+.ui-heading,
+.ui-actions,
+.ui-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ui-heading {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.ui-heading h2,
+.ui-empty h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.ui-actions {
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+.ui-field {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.ui-field input,
+textarea,
+select {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: var(--ink);
+}
+.ui-tip {
+  position: relative;
+}
+.ui-tip [role="tooltip"] {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  background: var(--ink);
+  color: white;
+  padding: 5px 8px;
+  white-space: nowrap;
+  border-radius: 5px;
+  bottom: 110%;
+  left: 0;
+}
+.ui-tip:hover [role="tooltip"],
+.ui-tip:focus-within [role="tooltip"] {
+  display: block;
+}
+.ui-tabs {
+  padding: 3px;
+  border-radius: 9px;
+  background: #f1f4f8;
+}
+.ui-tabs button {
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-weight: 600;
+}
+.ui-tabs button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #10234222;
+}
+.ui-error {
+  padding: 14px;
+  color: #a4193e;
+  background: #fff1f4;
+  border-radius: 10px;
+}
+.ui-empty {
+  padding: 38px;
+  text-align: center;
+  color: var(--muted);
+}
+progress {
+  accent-color: var(--blue);
+}
