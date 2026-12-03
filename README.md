@@ -21,7 +21,6 @@ CollabAI is an AI-assisted whiteboard and document workspace. Create editable bo
 | `tests/` | Automated integration, browser, and evaluation checks |
 | `docs/` | Setup, architecture, operations, and deployment guides |
 
-The original [implementation plan](WhizBoard_IMPLEMENTATION_PLAN.md) and [UI references](references/) are retained as project inputs. [PROGRESS.md](PROGRESS.md) records implementation and verification history.
 
 ## Run locally
 
