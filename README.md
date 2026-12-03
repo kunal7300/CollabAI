@@ -1,4 +1,4 @@
-##CollabAI
+## CollabAI
 
 CollabAI is an AI-assisted whiteboard and document workspace. Create editable boards, turn prompts into diagrams, organize notes and documents, and ask questions about uploaded material. The public landing page is available without an account; boards and AI features require sign-in and configured services.
 
