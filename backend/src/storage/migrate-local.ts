@@ -15,6 +15,8 @@ try {
     const digest = await target.put(item.owner, bytes);
     if (digest !== item.digest)
       throw Error("Blob checksum changed during migration.");
+    if (!(await target.get(item.owner, digest)).equals(bytes))
+      throw Error("Stored blob differs from its local source.");
     copied++;
   }
   console.info(`Copied ${copied} local objects to Postgres.`);

@@ -48,7 +48,7 @@ PDF.js was upgraded to 6.2.108. The remaining production dependency audit report
 
 - Added a Render Blueprint for two Free Web Services, the Next.js frontend and Express API, with Neon retained as the database. Secret values are entered in Render rather than committed.
 - Added PostgreSQL-backed binary storage so uploads persist when the free API instance restarts. The migration created `stored_blobs` in Neon; the image storage integration test passed.
-- Prepared a checksum-verifying copy command for existing local uploads. Automatic approval review rejected copying the existing local file to Neon because its content would be sent to an external database without explicit authorization. The local file remains untouched.
+- Prepared a checksum-verifying copy command for existing local uploads. After explicit user approval, copied one local object to Neon without deleting the source file.
 - See [free deployment](docs/free-deployment.md) for account setup and limits. The release gate passed: lint, type checks, 24 tests (one skipped), and backend/frontend production builds.
 
 See [setup](README.md) and [operations](docs/operations.md). Database fixtures and provider doubles belong to the test workspace. The app requires an authenticated session for private data and a configured model for AI operations.
