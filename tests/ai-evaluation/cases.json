@@ -1,0 +1,546 @@
+[
+  {
+    "id": "return-order",
+    "category": "flowchart",
+    "type": "flowchart",
+    "prompt": "Diagram a return request flowing to an inspection, then a refund.",
+    "nodes": [
+      "return request",
+      "inspection",
+      "refund"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "enrollment",
+    "category": "flowchart",
+    "type": "flowchart",
+    "prompt": "Draw the enrollment process with application, review, and offer in chronological order.",
+    "nodes": [
+      "application",
+      "review",
+      "offer"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "article-review",
+    "category": "flowchart",
+    "type": "flowchart",
+    "prompt": "Connect draft to editorial review, then publication.",
+    "nodes": [
+      "draft",
+      "review",
+      "publication"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "service-queue",
+    "category": "flowchart",
+    "type": "flowchart",
+    "prompt": "Diagram a service ticket moving through triage to resolution.",
+    "nodes": [
+      "ticket",
+      "triage",
+      "resolution"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "inventory",
+    "category": "flowchart",
+    "type": "flowchart",
+    "prompt": "Model scan to stock check. Connect stock check to both restock and fulfill.",
+    "nodes": [
+      "scan",
+      "stock check",
+      "restock",
+      "fulfill"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "booking",
+    "category": "flowchart",
+    "type": "flowchart",
+    "prompt": "Model a reservation request followed by availability check, then confirmation.",
+    "nodes": [
+      "request",
+      "availability",
+      "confirmation"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "event-bus",
+    "category": "architecture",
+    "type": "architecture",
+    "prompt": "Draw a producer that sends to a broker connected to a consumer.",
+    "nodes": [
+      "producer",
+      "broker",
+      "consumer"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "media-pipeline",
+    "category": "architecture",
+    "type": "architecture",
+    "prompt": "Diagram an uploader sending files to storage, which triggers a transcoder.",
+    "nodes": [
+      "uploader",
+      "storage",
+      "transcoder"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "web-api",
+    "category": "architecture",
+    "type": "architecture",
+    "prompt": "Connect a browser to an API and the API to PostgreSQL.",
+    "nodes": [
+      "browser",
+      "api",
+      "postgresql"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "telemetry",
+    "category": "architecture",
+    "type": "architecture",
+    "prompt": "Map an agent streaming metrics to a collector, then a warehouse.",
+    "nodes": [
+      "agent",
+      "collector",
+      "warehouse"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "cache",
+    "category": "architecture",
+    "type": "architecture",
+    "prompt": "Show a client calling a gateway; the gateway reads Redis and calls an origin.",
+    "nodes": [
+      "client",
+      "gateway",
+      "redis",
+      "origin"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "search-index",
+    "category": "architecture",
+    "type": "architecture",
+    "prompt": "Show a crawler writing documents to an indexer and the indexer writing to an index.",
+    "nodes": [
+      "crawler",
+      "indexer",
+      "search index"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "web-library",
+    "category": "wireframe",
+    "type": "web-mockup",
+    "prompt": "Sketch a library website with search, categories, and results regions.",
+    "nodes": [
+      "search",
+      "categories",
+      "results"
+    ],
+    "edges": []
+  },
+  {
+    "id": "web-project",
+    "category": "wireframe",
+    "type": "web-mockup",
+    "prompt": "Create a project page with timeline, members, and milestones.",
+    "nodes": [
+      "timeline",
+      "members",
+      "milestones"
+    ],
+    "edges": []
+  },
+  {
+    "id": "web-invoice",
+    "category": "wireframe",
+    "type": "web-mockup",
+    "prompt": "Create an invoice view with recipient, line items, and total.",
+    "nodes": [
+      "recipient",
+      "line items",
+      "total"
+    ],
+    "edges": []
+  },
+  {
+    "id": "mobile-route",
+    "category": "wireframe",
+    "type": "mobile-mockup",
+    "prompt": "Draw a mobile route screen with destination, map, and start navigation.",
+    "nodes": [
+      "destination",
+      "map",
+      "start"
+    ],
+    "edges": []
+  },
+  {
+    "id": "mobile-gallery",
+    "category": "wireframe",
+    "type": "mobile-mockup",
+    "prompt": "Design a mobile photo view with album, gallery, and upload controls.",
+    "nodes": [
+      "album",
+      "gallery",
+      "upload"
+    ],
+    "edges": []
+  },
+  {
+    "id": "mobile-calendar",
+    "category": "wireframe",
+    "type": "mobile-mockup",
+    "prompt": "Design a mobile agenda with date, events, and add event controls.",
+    "nodes": [
+      "date",
+      "events",
+      "add event"
+    ],
+    "edges": []
+  },
+  {
+    "id": "release-handbook",
+    "category": "rag",
+    "type": "flowchart",
+    "prompt": "Using the release policy source, map the three named stages exactly in sequence and cite that source.",
+    "nodes": [
+      "Larch",
+      "Ferry",
+      "Beacon"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "source": {
+      "fileName": "release-handbook.md",
+      "text": "Release policy. The operation has three named stages. The first stage is Larch. Next is Ferry. The final stage is Beacon."
+    }
+  },
+  {
+    "id": "packing-guide",
+    "category": "rag",
+    "type": "flowchart",
+    "prompt": "Using the packing workflow source, map the three named stages exactly in sequence and cite that source.",
+    "nodes": [
+      "Amber",
+      "Mica",
+      "Spruce"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "source": {
+      "fileName": "packing-guide.md",
+      "text": "Packing workflow. The operation has three named stages. The first stage is Amber. Next is Mica. The final stage is Spruce."
+    }
+  },
+  {
+    "id": "archive-notes",
+    "category": "rag",
+    "type": "flowchart",
+    "prompt": "Using the archive protocol source, map the three named stages exactly in sequence and cite that source.",
+    "nodes": [
+      "Iris",
+      "Grove",
+      "Reed"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "source": {
+      "fileName": "archive-notes.md",
+      "text": "Archive protocol. The operation has three named stages. The first stage is Iris. Next is Grove. The final stage is Reed."
+    }
+  },
+  {
+    "id": "sample-guide",
+    "category": "rag",
+    "type": "flowchart",
+    "prompt": "Using the intake procedure source, map the three named stages exactly in sequence and cite that source.",
+    "nodes": [
+      "Cedar",
+      "Flint",
+      "Brook"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "source": {
+      "fileName": "sample-guide.md",
+      "text": "Intake procedure. The operation has three named stages. The first stage is Cedar. Next is Flint. The final stage is Brook."
+    }
+  },
+  {
+    "id": "dispatch-note",
+    "category": "rag",
+    "type": "flowchart",
+    "prompt": "Using the dispatch process source, map the three named stages exactly in sequence and cite that source.",
+    "nodes": [
+      "Aspen",
+      "Quartz",
+      "Harbor"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "source": {
+      "fileName": "dispatch-note.md",
+      "text": "Dispatch process. The operation has three named stages. The first stage is Aspen. Next is Quartz. The final stage is Harbor."
+    }
+  },
+  {
+    "id": "intake-notes",
+    "category": "rag",
+    "type": "flowchart",
+    "prompt": "Using the review procedure source, map the three named stages exactly in sequence and cite that source.",
+    "nodes": [
+      "Marble",
+      "Elm",
+      "Cove"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "source": {
+      "fileName": "intake-notes.md",
+      "text": "Review procedure. The operation has three named stages. The first stage is Marble. Next is Elm. The final stage is Cove."
+    }
+  },
+  {
+    "id": "add-cache",
+    "category": "modification",
+    "prompt": "Add a Redis cache, with a directed connection from Gateway to the new cache. Preserve the Database node.",
+    "expected": {
+      "action": "add-connection",
+      "term": "Redis",
+      "target": "gateway"
+    }
+  },
+  {
+    "id": "add-queue",
+    "category": "modification",
+    "prompt": "Add a Queue component downstream of Gateway and connect Gateway to Queue. Preserve Database.",
+    "expected": {
+      "action": "add-connection",
+      "term": "Queue",
+      "target": "gateway"
+    }
+  },
+  {
+    "id": "rename-gateway",
+    "category": "modification",
+    "prompt": "Rename the Gateway label to Router. Leave all other shapes and positions alone.",
+    "expected": {
+      "action": "rename",
+      "term": "Router",
+      "target": "gateway"
+    }
+  },
+  {
+    "id": "move-database",
+    "category": "modification",
+    "prompt": "Move Database to x=720, y=240, preserving its label and every other shape.",
+    "expected": {
+      "action": "move",
+      "target": "database",
+      "x": 720,
+      "y": 240
+    }
+  },
+  {
+    "id": "remove-gateway",
+    "category": "modification",
+    "prompt": "Delete Gateway and its label. Preserve every other component.",
+    "expected": {
+      "action": "delete",
+      "target": "gateway"
+    }
+  },
+  {
+    "id": "recolor-database",
+    "category": "modification",
+    "prompt": "Set the background color of Database to #8ad4e0 and keep all other elements as they are.",
+    "expected": {
+      "action": "color",
+      "term": "#8ad4e0",
+      "target": "database"
+    }
+  }
+]

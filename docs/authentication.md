@@ -1,0 +1,4 @@
+# Authentication and database
+Create a Clerk development application and enable your preferred sign-in methods in its dashboard. Place the publishable key and server secret in the corresponding frontend environment variables. Put the server secret in the backend environment. Frontend browser requests carry a short-lived Clerk session token; Express verifies it, checks the origin, resolves the provider user, and synchronizes their profile by Clerk subject. A missing configuration leaves public routes available and private routes closed.
+
+Set DATABASE_URL in backend/.env to a PostgreSQL database that supports pgvector. A Neon pooled URL with TLS works for application traffic. Use a role that can create the vector extension during migration, or have the database owner install it first. Run `npm run db:migrate -w @collabai/backend`. Keep the 768-dimensional embedding column aligned with the embedding request; changing it requires a migration and reindex.

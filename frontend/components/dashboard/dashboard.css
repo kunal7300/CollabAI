@@ -1,0 +1,227 @@
+.dash {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100dvh;
+  background: #f8fafc;
+  color: #0b1228;
+}
+.dash aside {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 20px 14px;
+  border-right: 1px solid var(--line);
+  background: white;
+}
+.dash .brand {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.dash nav {
+  display: grid;
+  gap: 6px;
+}
+.dash nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.dash nav [aria-current="page"] {
+  background: #eaf2ff;
+  color: #1555da;
+}
+.usage {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.usage progress {
+  width: 100%;
+}
+.dash header,
+.dash-title,
+.dash-title > div,
+.board-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dash header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.board-search {
+  margin-left: auto;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.board-search input {
+  min-width: 0;
+  width: min(16vw, 220px);
+}
+.dash-content {
+  padding: clamp(16px, 2.6vw, 40px);
+}
+.welcome {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(115deg, #f1eeff, white 59%, #edf5ff);
+  padding: clamp(18px, 2.4vw, 32px);
+}
+.welcome span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #6231a8;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.welcome h1,
+.dash-title h2 {
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  letter-spacing: -0.035em;
+}
+.welcome h1 {
+  margin: 0.5rem 0;
+}
+.welcome p,
+.board-info p {
+  color: var(--muted);
+}
+.welcome .ui-actions {
+  justify-content: start;
+}
+.dash-title {
+  justify-content: space-between;
+  margin: 25px 0 14px;
+}
+.dash-title select {
+  padding: 5px;
+}
+.boards.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
+  gap: 16px;
+}
+.boards.list {
+  display: grid;
+  gap: 8px;
+}
+.board-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  min-width: 0;
+}
+.board-preview {
+  display: grid;
+  place-items: center;
+  height: 130px;
+  color: #737f96;
+  background-color: #fcfdff;
+  background-image: radial-gradient(#d2daeb 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.board-info {
+  padding: 14px;
+}
+.board-info strong {
+  overflow-wrap: anywhere;
+}
+.board-info p,
+.board-info span {
+  font-size: 0.85rem;
+}
+.board-info span {
+  display: block;
+  color: #50627c;
+  margin: 12px 0 6px;
+}
+.card-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.card-actions button {
+  text-transform: capitalize;
+  color: #254883;
+  font-size: 0.85rem;
+}
+.boards.list .board-card {
+  display: flex;
+}
+.boards.list .board-preview {
+  width: 100px;
+  height: auto;
+  border-right: 1px solid var(--line);
+}
+.dash.collapsed {
+  grid-template-columns: 1fr;
+}
+.dash.collapsed aside {
+  display: none;
+}
+.dash.night {
+  background: #1b2332;
+  color: #e9eef8;
+}
+.dash.night aside,
+.dash.night header,
+.dash.night .board-card,
+.dash.night .ui-card {
+  background: #252f42;
+}
+.dash.night .welcome {
+  background: #293850;
+}
+.dash.night .welcome p,
+.dash.night .board-info p {
+  color: #d0d7e8;
+}
+.dash.night .card-actions button {
+  color: #a8c6ff;
+}
+@media (max-width: 760px) {
+  .dash {
+    grid-template-columns: 1fr;
+  }
+  .dash aside {
+    gap: 12px;
+    padding: 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .dash nav {
+    display: flex;
+    overflow: auto;
+  }
+  .dash nav a {
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+  .dash aside > .ui-button,
+  .dash .usage {
+    display: none;
+  }
+  .dash-title {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .board-search input {
+    width: 32vw;
+  }
+}

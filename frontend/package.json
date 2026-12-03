@@ -6,21 +6,34 @@
     "dev": "next dev --port 3000 --webpack",
     "build": "next build --webpack",
     "start": "next start -p 3000",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "prebuild": "node ../infrastructure/scripts/editor-assets.mjs",
+    "predev": "node ../infrastructure/scripts/editor-assets.mjs"
   },
   "dependencies": {
+    "@clerk/nextjs": "7.10.11",
     "@collabai/shared": "0.1.0",
+    "@dagrejs/dagre": "^1.1.5",
+    "@excalidraw/excalidraw": "^0.18.1",
     "@tailwindcss/postcss": "^4.1.0",
-    "tailwindcss": "^4.1.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.562.0",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "lucide-react": "^0.562.0",
-    "sonner": "^2.0.7"
+    "sonner": "^2.0.7",
+    "tailwindcss": "^4.1.0",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "@tiptap/extension-list": "3.35.1",
+    "@tiptap/extension-image": "3.35.1",
+    "@tiptap/markdown": "3.35.1"
   },
   "devDependencies": {
-    "eslint-config-next": "^16.0.0",
     "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0"
+    "@types/react-dom": "^19.2.0",
+    "eslint-config-next": "^16.0.0"
   }
 }

@@ -6,7 +6,9 @@ dist/
 !.env.example
 *.log
 coverage/
-storage/
+/backend/storage/
+/storage/
 test-results/
 playwright-report/
 .local/
+frontend/public/editor/fonts/

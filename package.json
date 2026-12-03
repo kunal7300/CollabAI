@@ -21,7 +21,11 @@
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write \"{frontend,backend,shared,ai-engine,tests}/**/*.{ts,tsx,mjs,css}\" --ignore-path .gitignore",
     "test": "npm run build:packages && vitest run",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && vitest run && npm run build",
+    "test:e2e": "playwright test",
+    "test:smoke": "node tests/smoke.mjs",
+    "db:local": "node infrastructure/scripts/local-database.mjs",
+    "dev:local": "concurrently -k -n db,app \"npm run db:local\" \"npm run dev\""
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -32,5 +36,6 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",
     "vitest": "^4.0.0"
-  }
+  },
+  "type": "module"
 }

@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: collabai-api-kunal7300
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build:packages && npm run build -w @collabai/backend
+    startCommand: npm run start -w @collabai/backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: STORAGE_PROVIDER
+        value: postgres
+      - key: DATABASE_POOL_SIZE
+        value: 5
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: GEMINI_EMBEDDING_MODEL
+        sync: false
+  - type: web
+    name: collabai-web-kunal7300
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build:packages && npm run build -w @collabai/frontend
+    startCommand: npm run start -w @collabai/frontend
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        value: /api
+      - key: API_ORIGIN
+        sync: false
+      - key: NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
