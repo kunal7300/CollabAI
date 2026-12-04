@@ -1,9 +1,14 @@
 .dash {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   min-height: 100dvh;
   background: #f8fafc;
   color: #0b1228;
+}
+.dash > main,
+.dash aside {
+  min-width: 0;
 }
 .dash aside {
   display: flex;
@@ -176,8 +181,12 @@
   display: none;
 }
 .dash.night {
+  --ink: #e9eef8;
+  --muted: #c0cce0;
+  --line: #45516a;
   background: #1b2332;
   color: #e9eef8;
+  color-scheme: dark;
 }
 .dash.night aside,
 .dash.night header,
@@ -195,9 +204,30 @@
 .dash.night .card-actions button {
   color: #a8c6ff;
 }
+.dash.night .ui-button:not(.primary):not(.danger),
+.dash.night .board-search,
+.dash.night .dash-title select {
+  background: #303d54;
+  color: var(--ink);
+}
+.dash.night .board-search input {
+  color: var(--ink);
+}
+.dash.night .board-preview {
+  background-color: #303d54;
+}
+.dash.night nav [aria-current="page"] {
+  background: #334d78;
+  color: #d5e5ff;
+}
 @media (max-width: 760px) {
   .dash {
     grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+  }
+  .dash.collapsed {
+    grid-template-rows: minmax(0, 1fr);
   }
   .dash aside {
     gap: 12px;
@@ -207,7 +237,8 @@
   }
   .dash nav {
     display: flex;
-    overflow: auto;
+    overflow-x: auto;
+    width: 100%;
   }
   .dash nav a {
     white-space: nowrap;
@@ -222,6 +253,33 @@
     flex-wrap: wrap;
   }
   .board-search input {
-    width: 32vw;
+    width: 100%;
+  }
+  .board-search {
+    min-width: 0;
+    flex: 1;
+  }
+  .dash header {
+    padding: 9px 12px;
+  }
+  .dash-title > div {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .dash nav a {
+    padding: 8px;
+  }
+  .dash-content {
+    padding: 16px;
+  }
+  .boards.grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-title {
+    gap: 10px;
+  }
+  .welcome .ui-actions {
+    flex-wrap: wrap;
   }
 }

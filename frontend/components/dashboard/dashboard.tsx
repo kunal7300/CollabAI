@@ -3,7 +3,7 @@ import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   Archive,
   LayoutGrid,
@@ -27,6 +27,12 @@ import {
   type Profile,
 } from "@collabai/shared";
 import { useApi } from "@/hooks/use-api";
+import {
+  saveTheme,
+  serverThemeIsDark,
+  subscribeTheme,
+  themeIsDark,
+} from "@/lib/theme";
 import { Brand } from "@/components/brand";
 import {
   Button,
@@ -64,8 +70,12 @@ export function DashboardView({
   const [query, setQuery] = useState(""),
     [sort, setSort] = useState("recent"),
     [layout, setLayout] = useState<"grid" | "list">("grid"),
-    [collapsed, setCollapsed] = useState(false),
-    [dark, setDark] = useState(false);
+    [collapsed, setCollapsed] = useState(false);
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    themeIsDark,
+    serverThemeIsDark,
+  );
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [loading, setLoading] = useState(true),
@@ -75,6 +85,10 @@ export function DashboardView({
     [name, setName] = useState(""),
     [description, setDescription] = useState("");
   const archived = section === "archived";
+  function toggleTheme() {
+    const next = !dark;
+    saveTheme(next ? "dark" : "light");
+  }
   const path = useCallback(
     (cursor?: string) => {
       const params = new URLSearchParams({
@@ -232,7 +246,7 @@ export function DashboardView({
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          <Button aria-label="Toggle theme" onClick={() => setDark(!dark)}>
+          <Button aria-label="Toggle theme" onClick={toggleTheme}>
             <SunMoon size={17} />
           </Button>
           <UserButton />
