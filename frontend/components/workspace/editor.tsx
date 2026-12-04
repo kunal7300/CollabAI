@@ -32,6 +32,7 @@ import {
   Scan,
 } from "lucide-react";
 import { Button, Dialog, Input } from "../ui";
+import { readTheme, saveTheme } from "../../lib/theme";
 const tools = [
   ["selection", "Select", MousePointer2, "#7037c2"],
   ["hand", "Pan", Hand, "#0c9dab"],
@@ -88,6 +89,7 @@ export default function Editor({
     [search, setSearch] = useState(""),
     [color, setColor] = useState(colors[0][1]),
     [note, setNote] = useState("");
+  const [initialTheme] = useState(readTheme);
   function insert(value: string, sticky: boolean) {
     if (!api || readOnly) return;
     const state = api.getAppState();
@@ -128,7 +130,10 @@ export default function Editor({
     <div className="canvas-shell">
       <div className="drawing-surface">
         <Excalidraw
-          initialData={initial}
+          initialData={{
+            ...initial,
+            appState: { ...initial.appState, theme: initialTheme },
+          }}
           name={name}
           viewModeEnabled={readOnly}
           excalidrawAPI={(instance) => {
@@ -137,6 +142,7 @@ export default function Editor({
           }}
           onChange={(elements, state, files) => {
             setActive(state.activeTool.type);
+            if (state.theme !== readTheme()) saveTheme(state.theme);
             onScene?.(elements, state, files);
           }}
           UIOptions={{

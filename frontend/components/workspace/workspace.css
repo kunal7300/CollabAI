@@ -13,6 +13,10 @@
   z-index: 2;
   min-height: 52px;
 }
+.workspace > header > input {
+  min-width: 0;
+  max-width: 260px;
+}
 .workspace > header h1 {
   font-size: 1rem;
   font-weight: 700;
@@ -125,12 +129,45 @@
     bottom: 60px;
   }
   .workspace > header {
-    padding: 6px;
-    gap: 5px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand back title"
+      "switch switch switch"
+      "actions actions actions";
+    align-items: center;
+    gap: 6px 9px;
+    padding: 7px 10px;
+    width: 100%;
   }
   .workspace .brand {
+    grid-area: brand;
     font-size: 0;
+  }
+  .workspace .back {
+    grid-area: back;
+    white-space: nowrap;
+  }
+  .workspace > header > input {
+    grid-area: title;
+    width: 100%;
+    max-width: none;
+  }
+  .workspace .view-switch {
+    grid-area: switch;
+    justify-self: start;
+  }
+  .workspace > header .right {
+    grid-area: actions;
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+  .workspace > header .right .ui-button {
+    flex: 0 0 auto;
   }
   .save-status {
     bottom: 6px;
